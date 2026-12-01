@@ -1,0 +1,23 @@
+---
+import type { AlertaGlobal } from '../lib/tipos.ts';
+import IconoNivel from './IconoNivel.astro';
+
+interface Props {
+  a: AlertaGlobal;
+}
+const { a } = Astro.props;
+const borde = { critica: 'border-l-bad', advertencia: 'border-l-warn', info: 'border-l-info' } as const;
+---
+
+<li>
+  <button type="button" data-abrir={a.articuloId} class={`flex w-full items-start gap-3 border-l-4 px-4 py-3 text-left hover:bg-surface2 ${borde[a.nivel]}`}>
+    <IconoNivel nivel={a.nivel} />
+    <span class="min-w-0 flex-1">
+      <span class="block text-sm font-semibold">
+        {a.titulo} <span class="font-normal text-muted">· <span class="font-mono text-xs">{a.articuloId}</span> {a.articuloNombre}</span>
+      </span>
+      <span class="mt-0.5 line-clamp-2 block text-sm text-muted">{a.detalle}</span>
+    </span>
+    {a.impacto > 0 && <span class="shrink-0 rounded-full bg-surface2 px-2 py-0.5 text-xs text-muted" title="Artículos que dependen de este">afecta a {a.impacto}</span>}
+  </button>
+</li>

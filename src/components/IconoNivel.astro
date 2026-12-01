@@ -1,0 +1,11 @@
+---
+import type { NivelAlerta } from '../lib/tipos.ts';
+import { CLASE_NIVEL, ICONO_NIVEL } from '../lib/formato.ts';
+
+interface Props {
+  nivel: NivelAlerta;
+}
+const { nivel } = Astro.props;
+---
+
+<span aria-hidden="true" class={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md text-xs ${CLASE_NIVEL[nivel]}`}>{ICONO_NIVEL[nivel]}</span>

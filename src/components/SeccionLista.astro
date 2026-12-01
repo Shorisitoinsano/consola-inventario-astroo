@@ -1,0 +1,18 @@
+---
+interface Props {
+  titulo: string;
+  cantidad: number;
+  /** Mensaje cuando la lista está vacía. */
+  vacio: string;
+  /** "h3" para secciones, "h4" para subsecciones. */
+  nivel?: 'h3' | 'h4';
+}
+const { titulo, cantidad, vacio, nivel = 'h3' } = Astro.props;
+const Titulo = nivel;
+const clase = nivel === 'h3' ? 'text-sm font-bold uppercase tracking-wide text-muted' : 'text-sm font-semibold';
+---
+
+<section>
+  <Titulo class={clase}>{titulo} ({cantidad})</Titulo>
+  {cantidad === 0 ? <p class="mt-2 text-sm italic text-muted">{vacio}</p> : <ul class="mt-2 space-y-2"><slot /></ul>}
+</section>

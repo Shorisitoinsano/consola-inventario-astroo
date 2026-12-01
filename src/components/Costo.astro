@@ -1,0 +1,14 @@
+---
+import type { ArticuloAnalizado } from '../lib/tipos.ts';
+import { costoVisible } from '../lib/formato.ts';
+
+interface Props {
+  a: ArticuloAnalizado;
+}
+const { a } = Astro.props;
+const costo = costoVisible(a);
+const sinValor = a.costo.valor === null;
+---
+
+<span class:list={[sinValor ? 'italic text-muted' : 'font-semibold', 'tabular-nums']}>{costo.texto}</span>
+{costo.etiqueta && <span class="ml-1 rounded bg-warn-soft px-1.5 py-0.5 text-xs font-medium text-warn">{costo.etiqueta}</span>}

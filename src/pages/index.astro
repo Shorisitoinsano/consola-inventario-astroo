@@ -1,16 +1,49 @@
 ---
+import inventario from '../data/inventario.json';
+import Cabecera from '../components/Cabecera.astro';
+import DetalleArticulo from '../components/DetalleArticulo.astro';
+import Filtros from '../components/Filtros.astro';
+import Indicadores from '../components/Indicadores.astro';
+import ModalDetalle from '../components/ModalDetalle.astro';
+import PanelAlertas from '../components/PanelAlertas.astro';
+import TablaArticulos from '../components/TablaArticulos.astro';
+import TarjetasArticulos from '../components/TarjetasArticulos.astro';
+import Layout from '../layouts/Layout.astro';
+import { analizarInventario } from '../lib/analizar.ts';
+
+// Toda la lógica de negocio corre una sola vez al compilar. La tabla y las tarjetas leen el mismo resultado,
+// por eso la información no puede quedar distinta al cambiar de vista.
+const { articulos, indicadores, alertas, categorias, meta } = analizarInventario(inventario);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout titulo="Consola de Inventario" descripcion="Consulta y análisis de inventario con kits, dependencias y alertas.">
+  <Cabecera registros={meta.totalRecibido} unicos={articulos.length} />
+
+  <main class="mx-auto max-w-7xl space-y-4 px-4 py-5 sm:px-6">
+    <Indicadores i={indicadores} />
+    <PanelAlertas alertas={alertas} />
+    <Filtros categorias={categorias} total={articulos.length} />
+
+    <TablaArticulos articulos={articulos} />
+    <TarjetasArticulos articulos={articulos} />
+
+    <div id="vacio" hidden class="rounded-xl border border-dashed border-line bg-surface p-10 text-center">
+      <p class="text-base font-semibold">No hay artículos que coincidan con los filtros</p>
+      <p class="mt-1 text-sm text-muted">Probá con otra búsqueda o quitá algún filtro.</p>
+      <button type="button" data-accion="limpiar" class="mt-4 h-10 rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent hover:opacity-90">Limpiar filtros</button>
+    </div>
+
+    <p class="pb-6 text-xs text-muted">
+      * Stock mínimo asumido por defecto (6) porque el registro no lo trae. El valor del inventario suma solo artículos simples con costo y stock válidos.
+    </p>
+  </main>
+
+  <ModalDetalle />
+  <div hidden>
+    {articulos.map((a) => <DetalleArticulo a={a} />)}
+  </div>
+</Layout>
+
+<script>
+  import '../scripts/consola.ts';
+</script>

@@ -1,0 +1,62 @@
+---
+import type { Indicadores } from '../lib/tipos.ts';
+import { clp } from '../lib/formato.ts';
+
+interface Props {
+  i: Indicadores;
+}
+const { i } = Astro.props;
+
+const tarjetas = [
+  {
+    accion: 'limpiar',
+    titulo: 'Total de artículos',
+    valor: String(i.articulosUnicos),
+    nota: i.registrosRecibidos !== i.articulosUnicos ? `${i.registrosRecibidos - i.articulosUnicos} registro(s) duplicado(s) ignorado(s)` : 'Ver todos',
+    tono: 'text-fg',
+  },
+  { accion: 'estados:disponible', titulo: 'Disponibles', valor: String(i.disponibles), nota: 'Con stock suficiente', tono: 'text-ok' },
+  { accion: 'estados:bajo_minimo', titulo: 'Bajo mínimo', valor: String(i.bajoMinimo), nota: 'Conviene reponer', tono: 'text-warn' },
+  {
+    accion: 'estados:agotado,no_disponible',
+    titulo: 'Sin disponibilidad',
+    valor: String(i.sinDisponibilidad),
+    nota: `${i.agotados} agotados · ${i.noDisponibles} no disponibles`,
+    tono: 'text-bad',
+  },
+  {
+    accion: 'problemas',
+    titulo: 'Con problemas de datos',
+    valor: String(i.conProblemasDatos),
+    nota: 'Ciclos, datos inválidos, faltantes…',
+    tono: 'text-info',
+  },
+];
+const excluidos = i.valorInventario.excluidos.length;
+---
+
+<section aria-label="Indicadores generales" class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+  {
+    tarjetas.map((t) => (
+      <button
+        type="button"
+        data-accion={t.accion}
+        class="group rounded-xl border border-line bg-surface p-4 text-left shadow-sm transition-colors hover:border-accent focus-visible:border-accent"
+      >
+        <span class="block text-xs font-medium uppercase tracking-wide text-muted">{t.titulo}</span>
+        <span class={`mt-1 block text-3xl font-bold tabular-nums ${t.tono}`}>{t.valor}</span>
+        <span class="mt-1 block text-xs text-muted">{t.nota}</span>
+      </button>
+    ))
+  }
+  <div class="col-span-2 rounded-xl border border-line bg-surface p-4 shadow-sm md:col-span-3 xl:col-span-1">
+    <span class="block text-xs font-medium uppercase tracking-wide text-muted">Valor del inventario</span>
+    <span class="mt-1 block text-2xl font-bold tabular-nums">{clp(i.valorInventario.valor)}</span>
+    <span class="mt-1 block text-xs text-muted">
+      {i.valorInventario.incluidos} artículos incluidos{excluidos > 0 ? ` · ${excluidos} excluidos por datos inválidos` : ''}
+    </span>
+    <span class="mt-1 block text-xs text-muted" title="Costo de cada kit × unidades armables. No se suma al valor del inventario para no contar dos veces los insumos.">
+      Kits armables (aparte): {clp(i.valorKits.valor)}{i.valorKits.parciales > 0 ? ` · ${i.valorKits.parciales} parciales` : ''}
+    </span>
+  </div>
+</section>

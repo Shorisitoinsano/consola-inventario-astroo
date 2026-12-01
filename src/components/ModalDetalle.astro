@@ -1,0 +1,27 @@
+---
+// Contenedor del modal. El contenido de cada artículo viene de las <template> de DetalleArticulo
+// y el script (src/scripts/consola.ts) lo copia aquí al abrir.
+---
+
+<dialog
+  id="modal"
+  aria-labelledby="modal-titulo"
+  class="m-auto max-h-[92vh] w-[min(58rem,calc(100%-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/60"
+>
+  <div class="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2.5">
+    <button
+      type="button"
+      id="modal-volver"
+      hidden
+      class="inline-flex h-9 max-w-[70%] items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-medium hover:bg-surface2"
+    >
+      <span aria-hidden="true">←</span>
+      <span class="truncate" id="modal-volver-texto">Volver</span>
+    </button>
+    <span class="flex-1"></span>
+    <button type="button" id="modal-cerrar" class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-medium hover:bg-surface2">
+      Cerrar <span aria-hidden="true">✕</span>
+    </button>
+  </div>
+  <div id="modal-contenido"></div>
+</dialog>

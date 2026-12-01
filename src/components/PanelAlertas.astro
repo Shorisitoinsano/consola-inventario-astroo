@@ -1,0 +1,46 @@
+---
+import type { AlertaGlobal } from '../lib/tipos.ts';
+import ItemAlerta from './ItemAlerta.astro';
+
+interface Props {
+  alertas: AlertaGlobal[];
+}
+const { alertas } = Astro.props;
+const TOP = 5;
+const principales = alertas.slice(0, TOP);
+const resto = alertas.slice(TOP);
+---
+
+<section aria-labelledby="titulo-alertas" class="rounded-xl border border-line bg-surface shadow-sm">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
+    <div>
+      <h2 id="titulo-alertas" class="text-base font-bold">Alertas críticas</h2>
+      <p class="text-xs text-muted">Ordenadas de la más grave a la menos grave. Hacé clic en una para ver el artículo.</p>
+    </div>
+    {
+      resto.length > 0 && (
+        <button
+          type="button"
+          id="alternar-alertas"
+          data-total={alertas.length}
+          aria-expanded="false"
+          aria-controls="alertas-resto"
+          class="rounded-lg border border-line px-3 py-1.5 text-sm font-medium hover:bg-surface2"
+        >
+          Ver las {alertas.length} alertas
+        </button>
+      )
+    }
+  </div>
+  {alertas.length === 0 && <p class="px-4 py-6 text-sm text-muted">No hay alertas. El inventario no presenta problemas.</p>}
+  <ul class="divide-y divide-line">
+    {principales.map((a) => <ItemAlerta a={a} />)}
+  </ul>
+  {
+    resto.length > 0 && (
+      <ul id="alertas-resto" hidden class="divide-y divide-line border-t border-line">
+        {resto.map((a) => <ItemAlerta a={a} />)}
+      </ul>
+    )
+  }
+</section>

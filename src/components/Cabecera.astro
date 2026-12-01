@@ -1,0 +1,54 @@
+---
+interface Props {
+  registros: number;
+  unicos: number;
+}
+const { registros, unicos } = Astro.props;
+---
+
+<header class="border-b border-line bg-surface">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+    <div class="min-w-0">
+      <h1 class="text-xl font-bold tracking-tight sm:text-2xl">Consola de Inventario</h1>
+      <p class="text-sm text-muted">
+        Revisá el stock, encontrá problemas y mirá qué otros artículos afectan.{' '}
+        <span class="whitespace-nowrap">{unicos} artículos ({registros} registros recibidos).</span>
+      </p>
+    </div>
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        id="btn-ayuda"
+        class="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm font-medium hover:bg-surface2"
+        aria-controls="ayuda"
+      >
+        <span aria-hidden="true" class="grid h-5 w-5 place-items-center rounded-full bg-accent-soft text-xs font-bold text-accent">?</span>
+        Cómo usar
+      </button>
+      <button
+        type="button"
+        id="btn-tema"
+        class="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm font-medium hover:bg-surface2"
+        aria-pressed="false"
+        title="Cambiar entre tema claro y oscuro"
+      >
+        <span aria-hidden="true" id="icono-tema">◐</span>
+        <span id="texto-tema">Tema</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section id="ayuda" aria-label="Cómo empezar" class="border-b border-line bg-accent-soft">
+  <div class="mx-auto flex max-w-7xl items-start gap-4 px-4 py-4 sm:px-6">
+    <div class="min-w-0 flex-1">
+      <h2 class="text-sm font-bold text-accent">Cómo empezar en 3 pasos</h2>
+      <ol class="mt-2 grid gap-2 text-sm sm:grid-cols-3 sm:gap-4">
+        <li class="flex gap-2"><span class="font-bold text-accent" aria-hidden="true">1.</span><span><strong>Mirá los indicadores.</strong> Cada número es un botón: hacé clic para ver solo esos artículos.</span></li>
+        <li class="flex gap-2"><span class="font-bold text-accent" aria-hidden="true">2.</span><span><strong>Buscá y filtrá.</strong> Escribí un nombre o ID, elegí estados y categoría. Los filtros se combinan.</span></li>
+        <li class="flex gap-2"><span class="font-bold text-accent" aria-hidden="true">3.</span><span><strong>Abrí un artículo.</strong> Verás por qué está en ese estado, cómo se calcula su costo y qué otros artículos afecta.</span></li>
+      </ol>
+    </div>
+    <button type="button" id="cerrar-ayuda" class="shrink-0 rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-medium hover:bg-surface2">Entendido</button>
+  </div>
+</section>

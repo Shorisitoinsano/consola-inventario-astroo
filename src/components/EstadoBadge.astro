@@ -1,0 +1,14 @@
+---
+import type { Estado } from '../lib/tipos.ts';
+import { CLASE_ESTADO, ETIQUETA_ESTADO, ICONO_ESTADO } from '../lib/formato.ts';
+
+interface Props {
+  estado: Estado;
+}
+const { estado } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold', CLASE_ESTADO[estado]]}>
+  <span aria-hidden="true">{ICONO_ESTADO[estado]}</span>
+  {ETIQUETA_ESTADO[estado]}
+</span>

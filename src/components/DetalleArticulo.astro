@@ -1,0 +1,194 @@
+---
+import type { ArticuloAnalizado } from '../lib/tipos.ts';
+import { clp, ETIQUETA_ESTADO, ETIQUETA_TIPO, costoVisible } from '../lib/formato.ts';
+import EstadoBadge from './EstadoBadge.astro';
+import IconoNivel from './IconoNivel.astro';
+import Rel from './Rel.astro';
+import SeccionLista from './SeccionLista.astro';
+
+interface Props {
+  a: ArticuloAnalizado;
+}
+const { a } = Astro.props;
+const costo = costoVisible(a);
+const esKit = a.tipo !== 'simple';
+const borde = { disponible: 'border-l-ok', bajo_minimo: 'border-l-warn', agotado: 'border-l-bad', no_disponible: 'border-l-off' } as const;
+const titulo = 'text-sm font-bold uppercase tracking-wide text-muted';
+const motivoCausa = { agotado: 'agotado', no_disponible: 'no disponible', ciclo: 'dependencia circular', inexistente: 'no existe en el inventario' } as const;
+const lineaDesglose = { ok: '', parcial: 'costo parcial', faltante: 'no existe: no se suma', sin_costo: 'sin costo válido: no se suma', cantidad_invalida: 'cantidad inválida: no se suma' } as const;
+
+// Las 4 cifras clave se declaran como datos y se dibujan con un solo bloque de markup.
+const cifras = [
+  {
+    etiqueta: `Stock ${esKit ? 'efectivo' : 'disponible'}`,
+    valor: a.stock.invalido ? 'Inválido' : String(a.stock.efectivo),
+    nota: esKit && !a.stock.invalido ? `propio ${a.stock.propio ?? 'sin dato'} · armables ${a.stock.armables ?? '∞'}${a.stock.limitadoPor ? ` (limita ${a.stock.limitadoPor})` : ''}` : null,
+    alerta: false,
+  },
+  { etiqueta: 'Stock mínimo', valor: String(a.stock.minimo), nota: a.stock.minimoPorDefecto ? 'valor por defecto' : null, alerta: false },
+  { etiqueta: esKit ? 'Costo del kit' : 'Costo unitario', valor: costo.texto, nota: costo.etiqueta, alerta: costo.etiqueta === 'parcial' },
+  {
+    etiqueta: 'Valor en stock',
+    valor: a.valorEnStock !== null ? clp(a.valorEnStock) : '—',
+    nota: a.valorEnStock === null ? (esKit ? 'solo aplica a artículos simples' : 'sin costo o stock válido') : null,
+    alerta: false,
+  },
+];
+---
+
+<template data-detalle={a.id} data-nombre={a.nombre}>
+  <div class="space-y-6 p-5 sm:p-6">
+    <header>
+      <p class="flex flex-wrap items-center gap-2 text-xs text-muted">
+        <span class="font-mono font-semibold text-fg">{a.id}</span>
+        <span aria-hidden="true">·</span>
+        <span>{ETIQUETA_TIPO[a.tipo]}</span>
+        <span aria-hidden="true">·</span>
+        <span>{a.categoria ?? 'Sin categoría'}</span>
+      </p>
+      <h2 id="modal-titulo" tabindex="-1" class="mt-1 break-words text-xl font-bold leading-snug outline-none sm:text-2xl">{a.nombre}</h2>
+      <div class="mt-2 flex flex-wrap items-center gap-2">
+        <EstadoBadge estado={a.estado} />
+        {
+          a.estadoDeclarado && a.estadoDeclarado !== a.estado && (
+            <span class="rounded-full bg-warn-soft px-2 py-0.5 text-xs font-semibold text-warn">El registro declara «{ETIQUETA_ESTADO[a.estadoDeclarado]}»</span>
+          )
+        }
+      </div>
+    </header>
+
+    <p class={`rounded-lg border border-line border-l-4 bg-surface2 p-3 text-sm leading-relaxed ${borde[a.estado]}`}>
+      <strong>En palabras simples:</strong> {a.explicacion}
+    </p>
+
+    <section>
+      <h3 class={titulo}>Descripción</h3>
+      <p class="mt-1 break-words text-sm leading-relaxed">{a.descripcion ?? <span class="italic text-muted">Sin descripción cargada.</span>}</p>
+    </section>
+
+    <section>
+      <h3 class={titulo}>Números clave</h3>
+      <dl class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {
+          cifras.map((c) => (
+            <div class="rounded-lg border border-line p-3">
+              <dt class="text-xs text-muted">{c.etiqueta}</dt>
+              <dd class="text-lg font-bold tabular-nums">{c.valor}</dd>
+              {c.nota && <dd class:list={['text-xs', c.alerta ? 'font-semibold text-warn' : 'text-muted']}>{c.nota}</dd>}
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    {
+      a.alertas.length > 0 && (
+        <section>
+          <h3 class={titulo}>Alertas ({a.alertas.length})</h3>
+          <ul class="mt-2 space-y-2">
+            {a.alertas.map((al) => (
+              <li class="flex gap-3 rounded-lg border border-line p-3 text-sm">
+                <IconoNivel nivel={al.nivel} />
+                <span class="min-w-0">
+                  <strong class="block">{al.titulo}</strong>
+                  <span class="text-muted">{al.detalle}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      esKit && (
+        <section>
+          <h3 class={titulo}>Cómo se calcula el costo</h3>
+          {
+            !a.costo.calculable ? (
+              <p class="mt-2 rounded-lg bg-bad-soft p-3 text-sm text-bad">{a.costo.motivos[0]}</p>
+            ) : (
+              <div class="mt-2 overflow-x-auto rounded-lg border border-line">
+                <table class="w-full min-w-[30rem] text-sm">
+                  <thead class="bg-surface2 text-xs uppercase tracking-wide text-muted">
+                    <tr>
+                      <th scope="col" class="px-3 py-2 text-left">Insumo</th>
+                      <th scope="col" class="px-3 py-2 text-right">Cantidad</th>
+                      <th scope="col" class="px-3 py-2 text-right">Costo unit.</th>
+                      <th scope="col" class="px-3 py-2 text-right">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-line">
+                    {a.costo.desglose.map((d) => (
+                      <tr>
+                        <td class="px-3 py-2">
+                          <span class="font-mono text-xs">{d.id}</span> {d.nombre}
+                          {d.estado !== 'ok' && <span class="block text-xs font-medium text-warn">{lineaDesglose[d.estado]}</span>}
+                        </td>
+                        <td class="px-3 py-2 text-right tabular-nums">{d.cantidad ?? '—'}</td>
+                        <td class="px-3 py-2 text-right tabular-nums">{d.costoUnitario !== null ? clp(d.costoUnitario) : '—'}</td>
+                        <td class="px-3 py-2 text-right font-medium tabular-nums">{d.subtotal !== null ? clp(d.subtotal) : '—'}</td>
+                      </tr>
+                    ))}
+                    {a.costo.costoPropio !== null && (
+                      <tr>
+                        <td class="px-3 py-2" colspan="3">Costo propio del kit (armado)</td>
+                        <td class="px-3 py-2 text-right font-medium tabular-nums">{clp(a.costo.costoPropio)}</td>
+                      </tr>
+                    )}
+                    {a.costo.desglose.length === 0 && a.costo.costoPropio === null && (
+                      <tr><td class="px-3 py-3 italic text-muted" colspan="4">Este artículo no tiene insumos ni costo propio.</td></tr>
+                    )}
+                  </tbody>
+                  <tfoot class="border-t-2 border-line bg-surface2">
+                    <tr>
+                      <th scope="row" class="px-3 py-2 text-left" colspan="3">Total {a.costo.parcial ? '(costo parcial)' : ''}</th>
+                      <td class="px-3 py-2 text-right font-bold tabular-nums">{a.costo.valor !== null ? clp(a.costo.valor) : 'Sin dato'}</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            )
+          }
+        </section>
+      )
+    }
+
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        (esKit || a.insumos.length > 0) && (
+          <SeccionLista titulo="Insumos" cantidad={a.insumos.length} vacio="No tiene insumos cargados.">
+            {a.insumos.map((r) => (
+              <Rel r={r} extra={r.cantidad !== null ? `× ${r.cantidad}` : '× ?'} nota={r.cantidadValida ? undefined : 'Cantidad inválida: esta línea no se suma.'} />
+            ))}
+          </SeccionLista>
+        )
+      }
+      <SeccionLista titulo="Dependencias" cantidad={a.dependencias.length} vacio="No depende de otros artículos.">
+        {a.dependencias.map((r) => <Rel r={r} />)}
+      </SeccionLista>
+      <SeccionLista titulo="Compatible con" cantidad={a.compatibles.length} vacio="Sin compatibilidades declaradas.">
+        {a.compatibles.map((r) => <Rel r={r} />)}
+      </SeccionLista>
+      <SeccionLista titulo="Incluido en kits" cantidad={a.incluidoEn.length} vacio="No forma parte de ningún kit.">
+        {a.incluidoEn.map((r) => <Rel r={r} />)}
+      </SeccionLista>
+    </div>
+
+    <section class="rounded-xl border border-line bg-surface2 p-4">
+      <h3 class={titulo}>Impacto</h3>
+      <div class="mt-3 grid gap-5 md:grid-cols-2">
+        <SeccionLista nivel="h4" titulo="Si falta este artículo se afectan" cantidad={a.afectaA.length} vacio="Ningún otro artículo depende de este.">
+          {a.afectaA.map((r) => <Rel r={r} />)}
+        </SeccionLista>
+        <SeccionLista nivel="h4" titulo="Este artículo está afectado por" cantidad={a.afectadoPor.length} vacio="Hoy no le afecta ningún problema de otros artículos.">
+          {
+            a.afectadoPor.map((c) => (
+              <Rel r={{ id: c.id, existe: c.motivo !== 'inexistente', nombre: null, estado: null }} nota={`Motivo: ${motivoCausa[c.motivo]}.`} />
+            ))
+          }
+        </SeccionLista>
+      </div>
+    </section>
+  </div>
+</template>

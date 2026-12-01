@@ -1,0 +1,61 @@
+---
+import type { ArticuloAnalizado } from '../lib/tipos.ts';
+import { datosItem, ETIQUETA_TIPO, textoRelaciones } from '../lib/formato.ts';
+import BarraStock from './BarraStock.astro';
+import Costo from './Costo.astro';
+import EstadoBadge from './EstadoBadge.astro';
+import InsigniaAlertas from './InsigniaAlertas.astro';
+
+interface Props {
+  articulos: ArticuloAnalizado[];
+}
+const { articulos } = Astro.props;
+---
+
+<div id="vista-tarjetas" hidden class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+  {
+    articulos.map((a) => (
+      <article data-item {...datosItem(a)} class="flex cursor-pointer flex-col gap-3 rounded-xl border border-line bg-surface p-4 shadow-sm transition-colors hover:border-accent">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-mono text-xs text-muted">{a.id} · {ETIQUETA_TIPO[a.tipo]}</p>
+            <h3 class="mt-0.5 break-words text-base font-semibold leading-snug">
+              <button type="button" data-abrir={a.id} title={a.nombre} class="line-clamp-2 text-left hover:text-accent hover:underline">{a.nombre}</button>
+            </h3>
+          </div>
+          <EstadoBadge estado={a.estado} />
+        </div>
+
+        <p class="line-clamp-2 text-sm text-muted">{a.descripcion ?? <span class="italic">Sin descripción</span>}</p>
+
+        <dl class="grid grid-cols-2 gap-3 text-sm">
+          <div>
+            <dt class="text-xs text-muted">Stock{a.tipo !== 'simple' ? ' (efectivo)' : ''}</dt>
+            <dd>
+              {
+                a.stock.invalido ? (
+                  <span class="text-bad" title={a.stock.motivoInvalido ?? ''}>Inválido</span>
+                ) : (
+                  <>
+                    <span class="font-semibold tabular-nums">{a.stock.efectivo}</span>
+                    <span class="text-xs text-muted"> / mín. {a.stock.minimo}{a.stock.minimoPorDefecto ? '*' : ''}</span>
+                    <span class="mt-1 block"><BarraStock a={a} /></span>
+                  </>
+                )
+              }
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs text-muted">{a.tipo === 'simple' ? 'Costo unitario' : 'Costo del kit'}</dt>
+            <dd><Costo a={a} /></dd>
+          </div>
+        </dl>
+
+        <div class="mt-auto flex flex-wrap items-center gap-2 border-t border-line pt-3 text-xs text-muted">
+          <InsigniaAlertas a={a} vacio="Sin alertas" />
+          <span class="ml-auto">{textoRelaciones(a)}</span>
+        </div>
+      </article>
+    ))
+  }
+</div>

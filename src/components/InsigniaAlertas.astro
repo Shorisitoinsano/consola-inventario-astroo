@@ -1,0 +1,22 @@
+---
+import type { ArticuloAnalizado } from '../lib/tipos.ts';
+import { CLASE_NIVEL, resumenAlertas } from '../lib/formato.ts';
+
+interface Props {
+  a: ArticuloAnalizado;
+  /** Texto cuando no hay alertas. */
+  vacio?: string;
+}
+const { a, vacio = '—' } = Astro.props;
+const al = resumenAlertas(a);
+---
+
+{
+  al.n > 0 ? (
+    <span class={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ${CLASE_NIVEL[al.nivel]}`} title={al.titulos}>
+      <span aria-hidden="true">⚠</span> {al.n} {al.n === 1 ? 'alerta' : 'alertas'}
+    </span>
+  ) : (
+    <span class="text-xs text-muted">{vacio}</span>
+  )
+}

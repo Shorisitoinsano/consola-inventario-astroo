@@ -1,0 +1,30 @@
+---
+import type { RelacionResuelta } from '../lib/tipos.ts';
+import EstadoBadge from './EstadoBadge.astro';
+
+interface Props {
+  r: RelacionResuelta;
+  /** Texto previo, por ejemplo "× 3". */
+  extra?: string;
+  /** Texto de apoyo a la derecha, por ejemplo el motivo. */
+  nota?: string;
+}
+const { r, extra, nota } = Astro.props;
+---
+
+<li class="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-line px-3 py-2 text-sm">
+  {extra && <span class="font-semibold tabular-nums">{extra}</span>}
+  {
+    r.existe ? (
+      <button type="button" data-abrir={r.id} class="min-w-0 break-words text-left font-medium text-accent hover:underline">
+        <span class="font-mono text-xs">{r.id}</span> · {r.nombre}
+      </button>
+    ) : (
+      <span class="min-w-0 break-words">
+        <span class="font-mono text-xs">{r.id}</span> <span class="rounded bg-bad-soft px-1.5 py-0.5 text-xs font-semibold text-bad">no existe en el inventario</span>
+      </span>
+    )
+  }
+  {r.estado && <span class="ml-auto"><EstadoBadge estado={r.estado} /></span>}
+  {nota && <span class="w-full text-xs text-muted">{nota}</span>}
+</li>

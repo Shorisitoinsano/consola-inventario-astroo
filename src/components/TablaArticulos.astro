@@ -1,0 +1,78 @@
+---
+import type { ArticuloAnalizado } from '../lib/tipos.ts';
+import { clp, datosItem, ETIQUETA_TIPO, textoRelaciones } from '../lib/formato.ts';
+import BarraStock from './BarraStock.astro';
+import Costo from './Costo.astro';
+import EstadoBadge from './EstadoBadge.astro';
+import InsigniaAlertas from './InsigniaAlertas.astro';
+import ThOrdenable from './ThOrdenable.astro';
+
+interface Props {
+  articulos: ArticuloAnalizado[];
+}
+const { articulos } = Astro.props;
+
+const th = 'whitespace-nowrap px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-muted';
+---
+
+<div id="vista-tabla" class="overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
+  <table class="w-full min-w-[44rem] border-collapse text-sm">
+    <caption class="sr-only">Inventario: una fila por artículo. Hacé clic en una fila para ver su detalle.</caption>
+    <thead class="border-b border-line bg-surface2">
+      <tr>
+        <th scope="col" class={`${th} sticky left-0 z-10 bg-surface2`}>ID</th>
+        <ThOrdenable campo="nombre" titulo="Nombre" />
+        <th scope="col" class={th}>Tipo</th>
+        <th scope="col" class={`${th} hidden lg:table-cell`}>Categoría</th>
+        <ThOrdenable campo="stock" titulo="Stock" derecha />
+        <th scope="col" class={`${th} text-right`}>Mínimo</th>
+        <ThOrdenable campo="costo" titulo="Costo unitario" derecha />
+        <th scope="col" class={`${th} hidden text-right xl:table-cell`}>Valor en stock</th>
+        <th scope="col" class={th}>Estado</th>
+        <th scope="col" class={th}>Alertas</th>
+        <th scope="col" class={`${th} hidden lg:table-cell`}>Relaciones</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-cuerpo" class="divide-y divide-line">
+      {
+        articulos.map((a) => (
+          <tr data-item {...datosItem(a)} class="group cursor-pointer hover:bg-surface2">
+            <th scope="row" class="sticky left-0 z-10 whitespace-nowrap bg-surface px-3 py-2.5 text-left font-mono text-xs font-medium group-hover:bg-surface2">{a.id}</th>
+            <td class="max-w-[15rem] px-3 py-2.5">
+              <button type="button" data-abrir={a.id} title={a.nombre} class="block w-full truncate text-left font-medium hover:text-accent hover:underline">{a.nombre}</button>
+            </td>
+            <td class="whitespace-nowrap px-3 py-2.5 text-muted">{ETIQUETA_TIPO[a.tipo]}</td>
+            <td class="hidden max-w-[10rem] truncate px-3 py-2.5 text-muted lg:table-cell" title={a.categoria ?? 'Sin categoría'}>
+              {a.categoria ?? <span class="italic">Sin categoría</span>}
+            </td>
+            <td class="px-3 py-2.5 text-right">
+              {
+                a.stock.invalido ? (
+                  <span class="text-bad" title={a.stock.motivoInvalido ?? ''}>Inválido</span>
+                ) : (
+                  <>
+                    <span class="font-semibold tabular-nums">{a.stock.efectivo}</span>
+                    <span class="ml-auto mt-1 block w-16"><BarraStock a={a} /></span>
+                    {a.tipo !== 'simple' && a.stock.propio !== null && (
+                      <span class="block whitespace-nowrap text-xs text-muted" title="Stock propio del kit y unidades que alcanzan a armar los insumos">
+                        propio {a.stock.propio} · armables {a.stock.armables ?? '∞'}
+                      </span>
+                    )}
+                  </>
+                )
+              }
+            </td>
+            <td class="whitespace-nowrap px-3 py-2.5 text-right tabular-nums text-muted" title={a.stock.minimoPorDefecto ? 'Valor por defecto: el artículo no trae stock mínimo' : ''}>
+              {a.stock.minimo}{a.stock.minimoPorDefecto ? '*' : ''}
+            </td>
+            <td class="whitespace-nowrap px-3 py-2.5 text-right"><Costo a={a} /></td>
+            <td class="hidden whitespace-nowrap px-3 py-2.5 text-right tabular-nums text-muted xl:table-cell">{a.valorEnStock !== null ? clp(a.valorEnStock) : '—'}</td>
+            <td class="px-3 py-2.5"><EstadoBadge estado={a.estado} /></td>
+            <td class="px-3 py-2.5"><InsigniaAlertas a={a} /></td>
+            <td class="hidden whitespace-nowrap px-3 py-2.5 text-xs text-muted lg:table-cell">{textoRelaciones(a)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

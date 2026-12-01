@@ -1,0 +1,15 @@
+---
+import type { ArticuloAnalizado } from '../lib/tipos.ts';
+import { CLASE_BARRA, porcentajeStock } from '../lib/formato.ts';
+
+interface Props {
+  a: ArticuloAnalizado;
+  /** Clases de ancho, por ejemplo "w-16" o "w-full". */
+  ancho?: string;
+}
+const { a, ancho = 'w-full' } = Astro.props;
+---
+
+<span class={`block h-1.5 overflow-hidden rounded-full bg-surface2 ${ancho}`} aria-hidden="true">
+  <span class={`block h-full rounded-full ${CLASE_BARRA[a.estado]}`} style={`width:${porcentajeStock(a)}%`}></span>
+</span>
