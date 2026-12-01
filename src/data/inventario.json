@@ -1,0 +1,324 @@
+{
+  "status": "ok",
+  "total": 28,
+  "generado": "2026-12-01T09:00:00Z",
+  "data": [
+    {
+      "id": "CPU-001",
+      "nombre": "Procesador 8 núcleos 4.5GHz",
+      "descripcion": "Procesador de escritorio de 8 núcleos y 16 hilos, socket AM5.",
+      "categoria": "Procesadores",
+      "tipo": "simple",
+      "costo": 189000,
+      "stock": 15,
+      "stock_minimo": 5,
+      "compatibles": ["MB-001"]
+    },
+    {
+      "id": "MB-001",
+      "nombre": "Placa madre AM5 ATX",
+      "descripcion": "Placa madre ATX con chipset de gama media, 4 ranuras DDR5 y ranura M.2.",
+      "categoria": "Placas madre",
+      "tipo": "simple",
+      "costo": 142000,
+      "stock": 12,
+      "stock_minimo": 4,
+      "compatibles": ["CPU-001", "RAM-001"]
+    },
+    {
+      "id": "RAM-001",
+      "nombre": "Memoria RAM DDR5 16GB",
+      "descripcion": "Módulo de memoria DDR5 de 16GB a 5600MHz.",
+      "categoria": "Memoria",
+      "tipo": "simple",
+      "costo": 45000,
+      "stock": 40,
+      "stock_minimo": 10,
+      "compatibles": ["MB-001"]
+    },
+    {
+      "id": "SSD-001",
+      "nombre": "Disco SSD NVMe 1TB",
+      "descripcion": "Unidad de estado sólido NVMe PCIe 4.0 de 1TB.",
+      "categoria": "Almacenamiento",
+      "tipo": "simple",
+      "costo": 68000,
+      "stock": 25,
+      "stock_minimo": 8,
+      "compatibles": ["MB-001"]
+    },
+    {
+      "id": "PSU-001",
+      "nombre": "Fuente de poder 650W 80 Plus",
+      "descripcion": "Fuente de poder de 650W con certificación 80 Plus Bronze.",
+      "categoria": "Energía",
+      "tipo": "simple",
+      "costo": 59000,
+      "stock": 18,
+      "stock_minimo": 5
+    },
+    {
+      "id": "CAS-001",
+      "nombre": "Gabinete ATX con ventana",
+      "descripcion": "Gabinete de torre media con panel lateral de vidrio templado.",
+      "categoria": "Gabinetes",
+      "tipo": "simple",
+      "costo": 52000,
+      "stock": 20,
+      "stock_minimo": 5,
+      "compatibles": ["MB-001", "MB-404"]
+    },
+    {
+      "id": "FAN-001",
+      "nombre": "Ventilador 120mm",
+      "descripcion": "Ventilador de 120mm para gabinete, bajo ruido.",
+      "categoria": "Refrigeración",
+      "tipo": "simple",
+      "costo": 6500,
+      "stock": 80,
+      "stock_minimo": 20
+    },
+    {
+      "id": "CAB-001",
+      "nombre": "Cable SATA 50cm",
+      "descripcion": "Cable de datos SATA III de 50cm.",
+      "categoria": "Cables",
+      "tipo": "simple",
+      "costo": 2500,
+      "stock": 200,
+      "stock_minimo": 50
+    },
+    {
+      "id": "GPU-001",
+      "nombre": "Tarjeta de video 12GB",
+      "descripcion": "Tarjeta gráfica de 12GB GDDR6 para juegos y diseño.",
+      "categoria": "Tarjetas de video",
+      "tipo": "simple",
+      "costo": 450000,
+      "stock": 0,
+      "stock_minimo": 3,
+      "estado_declarado": "agotado"
+    },
+    {
+      "id": "MON-001",
+      "nombre": "Monitor 24 pulgadas Full HD",
+      "descripcion": "Monitor IPS de 24 pulgadas, 75Hz.",
+      "categoria": "Periféricos",
+      "tipo": "simple",
+      "costo": 120000,
+      "stock": 3,
+      "stock_minimo": 5,
+      "estado_declarado": "disponible"
+    },
+    {
+      "id": "TEC-001",
+      "nombre": "Teclado mecánico retroiluminado",
+      "descripcion": "Teclado mecánico con switches rojos. Producto descontinuado.",
+      "categoria": "Periféricos",
+      "tipo": "simple",
+      "costo": 38000,
+      "stock": -4,
+      "stock_minimo": 5
+    },
+    {
+      "id": "MOU-001",
+      "nombre": "Mouse inalámbrico",
+      "descripcion": "Mouse inalámbrico de 1600 DPI.",
+      "categoria": "Periféricos",
+      "tipo": "simple",
+      "costo": 15000,
+      "stock": "N/A",
+      "stock_minimo": 10
+    },
+    {
+      "id": "HUB-001",
+      "nombre": "Hub USB 4 puertos",
+      "descripcion": "Hub USB 3.0 de 4 puertos.",
+      "categoria": "Periféricos",
+      "tipo": "simple",
+      "costo": -500,
+      "stock": 30,
+      "stock_minimo": 10
+    },
+    {
+      "id": "SRV-001",
+      "nombre": "Servidor rack 2U",
+      "descripcion": "Servidor de rack 2U con doble procesador y 128GB de memoria.",
+      "categoria": "Servidores",
+      "tipo": "simple",
+      "costo": 2500000,
+      "stock": 2,
+      "stock_minimo": 1
+    },
+    {
+      "id": "SW-001",
+      "nombre": "Switch de red 8 puertos",
+      "descripcion": "Switch gigabit no administrable de 8 puertos.",
+      "categoria": "Redes",
+      "tipo": "simple",
+      "costo": 24000,
+      "stock": 14,
+      "stock_minimo": 4,
+      "dependencias": ["ROU-999"]
+    },
+    {
+      "id": "ROU-001",
+      "nombre": "Router WiFi 6",
+      "descripcion": "Router doble banda WiFi 6.",
+      "categoria": "Redes",
+      "tipo": "simple",
+      "costo": 35000,
+      "stock": 10,
+      "stock_minimo": 3,
+      "dependencias": ["ROU-002"]
+    },
+    {
+      "id": "ROU-002",
+      "nombre": "Repetidor WiFi",
+      "descripcion": "Repetidor de señal que requiere un router compatible.",
+      "categoria": "Redes",
+      "tipo": "simple",
+      "costo": 18000,
+      "stock": 9,
+      "stock_minimo": 3,
+      "dependencias": ["ROU-001"]
+    },
+    {
+      "id": "WEB-001",
+      "nombre": "Cámara web HD",
+      "stock": 7
+    },
+    {
+      "id": "UPS-001",
+      "nombre": "Sistema de respaldo de energía UPS interactivo de 1000VA con regulador de voltaje automático, pantalla LCD y puertos de protección para red y datos",
+      "descripcion": "Sistema de alimentación ininterrumpida de 1000VA y 600W con tecnología interactiva y regulador automático de voltaje (AVR). Incluye pantalla LCD con indicadores de carga de batería, nivel de entrada y salida, y tiempo estimado de respaldo. Cuenta con 8 tomas de salida, de las cuales 4 tienen respaldo de batería y 4 solo protección contra sobretensiones, además de protección para línea telefónica, red Ethernet y coaxial. Batería sellada libre de mantenimiento reemplazable por el usuario sin apagar los equipos conectados. Ideal para estaciones de trabajo, equipos de red y pequeños servidores en oficinas donde los cortes de energía son frecuentes. Se entrega con software de monitoreo y cable USB para apagado seguro automático.",
+      "categoria": "Energía",
+      "tipo": "simple",
+      "costo": 78000,
+      "stock": 6,
+      "stock_minimo": 3
+    },
+    {
+      "id": "CIC-001",
+      "nombre": "Adaptador de energía modular",
+      "descripcion": "Adaptador que solo funciona instalado dentro del kit de energía K-003.",
+      "categoria": "Energía",
+      "tipo": "simple",
+      "costo": 12000,
+      "stock": 10,
+      "stock_minimo": 3,
+      "dependencias": ["K-003"]
+    },
+    {
+      "id": "RAM-001",
+      "nombre": "Memoria RAM DDR5 16GB (registro duplicado)",
+      "descripcion": "Registro repetido por error de carga con el mismo identificador.",
+      "categoria": "Memoria",
+      "tipo": "simple",
+      "costo": 47000,
+      "stock": 5,
+      "stock_minimo": 10
+    },
+    {
+      "id": "K-001",
+      "nombre": "Kit de refrigeración básico",
+      "descripcion": "Paquete de 3 ventiladores de 120mm con cable de datos.",
+      "categoria": "Kits",
+      "tipo": "kit",
+      "stock": 5,
+      "stock_minimo": 2,
+      "insumos": [
+        { "id": "FAN-001", "cantidad": 3 },
+        { "id": "CAB-001", "cantidad": 1 }
+      ]
+    },
+    {
+      "id": "K-002",
+      "nombre": "Kit de red para oficina",
+      "descripcion": "Switch de red con dos cables de red. Uno de los cables no existe en el inventario.",
+      "categoria": "Kits",
+      "tipo": "kit",
+      "costo_propio": 3000,
+      "stock": 4,
+      "stock_minimo": 2,
+      "insumos": [
+        { "id": "SW-001", "cantidad": 1 },
+        { "id": "CAB-998", "cantidad": 2 }
+      ]
+    },
+    {
+      "id": "K-003",
+      "nombre": "Kit de energía modular",
+      "descripcion": "Fuente de poder con adaptador modular. El adaptador depende de este mismo kit.",
+      "categoria": "Kits",
+      "tipo": "kit",
+      "stock": 3,
+      "stock_minimo": 1,
+      "insumos": [
+        { "id": "PSU-001", "cantidad": 1 },
+        { "id": "CIC-001", "cantidad": 1 }
+      ]
+    },
+    {
+      "id": "K-004",
+      "nombre": "Kit gamer de video y energía",
+      "descripcion": "Tarjeta de video con fuente de poder para equipos de juego.",
+      "categoria": "Kits",
+      "tipo": "kit",
+      "costo_propio": 5000,
+      "stock": 3,
+      "stock_minimo": 1,
+      "estado_declarado": "disponible",
+      "insumos": [
+        { "id": "GPU-001", "cantidad": 1 },
+        { "id": "PSU-001", "cantidad": 1 }
+      ]
+    },
+    {
+      "id": "K-005",
+      "nombre": "Kit de conectividad USB",
+      "descripcion": "Dos hubs USB con un cable de datos.",
+      "categoria": "Kits",
+      "tipo": "kit",
+      "stock": 6,
+      "stock_minimo": 2,
+      "insumos": [
+        { "id": "HUB-001", "cantidad": 2 },
+        { "id": "CAB-001", "cantidad": 1 }
+      ]
+    },
+    {
+      "id": "K-006",
+      "nombre": "Computador de oficina armado",
+      "descripcion": "Equipo ensamblado con procesador, placa madre, memoria, disco, fuente, gabinete y kit de refrigeración.",
+      "categoria": "Equipos armados",
+      "tipo": "compuesto",
+      "costo_propio": 15000,
+      "stock": 2,
+      "stock_minimo": 1,
+      "insumos": [
+        { "id": "CPU-001", "cantidad": 1 },
+        { "id": "MB-001", "cantidad": 1 },
+        { "id": "RAM-001", "cantidad": 2 },
+        { "id": "SSD-001", "cantidad": 1 },
+        { "id": "PSU-001", "cantidad": 1 },
+        { "id": "CAS-001", "cantidad": 1 },
+        { "id": "K-001", "cantidad": 1 }
+      ]
+    },
+    {
+      "id": "K-007",
+      "nombre": "Kit de actualización de equipo",
+      "descripcion": "Disco SSD con memoria y cable. Dos líneas tienen cantidades inválidas.",
+      "categoria": "Kits",
+      "tipo": "kit",
+      "stock": 8,
+      "stock_minimo": 2,
+      "insumos": [
+        { "id": "SSD-001", "cantidad": 1 },
+        { "id": "RAM-001", "cantidad": 0 },
+        { "id": "CAB-001", "cantidad": -2 }
+      ]
+    }
+  ]
+}
