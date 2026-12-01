@@ -119,7 +119,8 @@ Se escribió `tests/sorpresa.test.ts` (ver sección 6).
 | 5 | La prueba de los artículos sorpresa usaba 3 registros, y la pauta dice 2. | Releyendo la sección 4 de la pauta. |
 | 6 | Defectos visuales: falta de espacio en el subtítulo ("afectan.27"), la nota "propio · armables" se partía en dos líneas, y una línea residual `&& false` en un filtro. | Inspección visual en el navegador y relectura del código. |
 | 7 | Primera versión de la interfaz con markup repetido (ítems de alerta, costo, barra de stock, secciones del modal) y un encabezado de tabla enredado. | El estudiante pidió reutilización y DRY (Prompt de la Etapa 4). |
-| 8 | Entorno: no hay `gh` instalado y git no tenía identidad configurada. | Al intentar commitear. |
+| 8 | Entorno: no hay `gh` instalado y git no tenía identidad configurada. Además los primeros commits quedaron con el correo institucional del estudiante, que habría sido público en GitHub. | Al intentar commitear y al revisar el historial antes de publicar. |
+| 9 | El `package-lock.json` quedó incompleto (faltaban binarios nativos opcionales): con `npm ci` en una carpeta limpia las pruebas pasaban pero `npm run build` fallaba. En el equipo del estudiante funcionaba porque `node_modules` ya estaba instalado. | Al clonar el repositorio desde GitHub en una carpeta vacía y repetir instalación, pruebas y compilación. |
 
 ## 5. Correcciones realizadas
 
@@ -130,7 +131,8 @@ Se escribió `tests/sorpresa.test.ts` (ver sección 6).
 5. **Prueba sorpresa:** ahora usa exactamente 2 registros, y el ciclo entre dos kits quedó como escenario adicional.
 6. **DRY:** se extrajeron `ItemAlerta`, `InsigniaAlertas`, `IconoNivel`, `Costo`, `BarraStock`, `SeccionLista`, `ThOrdenable`, `Rel` y `EstadoBadge`. Tabla, tarjetas, panel de alertas y modal los reutilizan, y los datos de cada vista salen de una sola función (`datosItem`).
 7. **Visual:** se agregó el espacio faltante, `whitespace-nowrap` en la nota de stock y se quitó la línea residual.
-8. **Entorno:** identidad de git configurada solo en este repositorio. El repositorio de GitHub lo crea y publica el estudiante.
+8. **Entorno y privacidad:** identidad de git configurada solo en este repositorio. Antes de publicar se reescribió el historial con el correo `noreply` de GitHub del estudiante, para no exponer el correo institucional. Se quitaron además los archivos de plantilla sin uso (`.vscode/`, `AGENTS.md`, `favicon.ico`). El repositorio se creó en GitHub desde la sesión iniciada por el estudiante, y el acceso de Git para subir el código lo autorizó el propio estudiante.
+9. **Lockfile:** se regeneró `package-lock.json` desde cero (sin `node_modules`) para incluir todos los binarios nativos opcionales. Se comprobó de nuevo con un clon limpio: `npm ci`, 51 pruebas y compilación correctas.
 
 ## 6. Auditoría: casos de prueba (Etapa 5)
 
